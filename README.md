@@ -2,7 +2,7 @@
 
 演示如何通过插件贡献一个**非 OpenAI 兼容**的 wire 协议：
 
-- `index.js`：`onLoad(api)` 中 `api.registerProtocolAdapter()` 注册 `ollama-native`；
+- `index.js`：`apply(ctx)` 中 `ctx.providers.registerProtocolAdapter()` 注册 `ollama-native`；
   实现 `/api/chat` 流式、`/api/tags` 模型发现、`/api/embed` embedding；
 - `types/ollama.yaml`：类型卡（由 `manifest.provides.providerTypes` 自动注入）；
 - `assets/logo.svg`：模板图标。

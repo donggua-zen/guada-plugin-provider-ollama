@@ -2,7 +2,7 @@
  * 示例：代码型供应商包（Ollama 原生协议）
  *
  * - 无第三方依赖，只使用 Node 18+ 内置 fetch/TextDecoder；
- * - 通过 PluginApi.registerProtocolAdapter 贡献 `ollama-native` 协议；
+ * - 通过 PluginContext（v6）的 ctx.providers.registerProtocolAdapter 贡献 `ollama-native` 协议；
  * - 类型卡（types/*.yaml）由 manifest.provides.providerTypes 声明，loader 自动注入。
  *
  * 该文件同时是「插件适配器契约」的参考实现：
@@ -345,15 +345,17 @@ class OllamaProviderPlugin {
     this.manifest = {
       id: 'provider-ollama',
       name: 'Ollama 供应商',
-      version: '1.0.0',
+      version: '1.0.1',
       description: '通过 Ollama 原生 /api/chat 协议接入本地模型（代码型供应商包示例）',
       category: 'user',
       providerApi: 1,
+      apiVersion: 6,
     };
   }
 
-  async onLoad(api) {
-    api.registerProtocolAdapter({
+  /** 装载期：注册协议适配器（v6：apply(ctx)） */
+  async apply(ctx) {
+    ctx.providers.registerProtocolAdapter({
       protocol: 'ollama-native',
       adapter: new OllamaNativeAdapter(),
       displayName: 'Ollama (native)',
